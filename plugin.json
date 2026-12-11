@@ -1,0 +1,34 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "customerio",
+  "version": "1.0.0",
+  "description": "Create automations, segments, and emails, analyze campaign performance, and manage customer data in your Customer.io workspace. New to Customer.io? Create your account while you connect.",
+  "author": {
+    "name": "Customer.io",
+    "email": "win@customer.io",
+    "url": "https://customer.io"
+  },
+  "homepage": "https://docs.customer.io/ai/mcp/get-started/",
+  "repository": "https://github.com/customerio/hermes-plugin",
+  "license": "MIT",
+  "keywords": [
+    "customerio",
+    "customer.io",
+    "journeys",
+    "automations",
+    "pipelines",
+    "design-studio",
+    "mcp",
+    "email",
+    "messaging"
+  ],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": {
+        "customerio": {
+          "trust": "untrusted"
+        }
+      }
+    }
+  }
+}
