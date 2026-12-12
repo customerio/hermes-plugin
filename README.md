@@ -155,6 +155,8 @@ already open keeps the tool until MCP reloads.
   An open Hermes CLI session notices changes under `mcp_servers` and reloads by
   itself unless `mcp.auto_reload_on_config_change` is false. Otherwise, run
   `/reload mcp` (Hermes asks first) or restart Hermes.
+- **Both terminal commands replace the whole list.** If you've already turned
+  a tool off, name it again along with `cio_delete_api`.
 - **Check:** in the Hermes CLI, run `/tools` with no argument. It lists the
   session's tools, and `mcp__customerio__cio_delete_api` should be gone.
   `/tools list` and `hermes mcp test` don't show this: the first prints the
@@ -209,7 +211,8 @@ session or from then on. On `cio_write_api`, that means every later write,
 sends included. Read tools get the same warning that the tool "may modify
 external state"; Customer.io marks these tools as read-only. Hermes saves
 **Add to permanent allowlist** in `config.yaml` under `command_allowlist` as
-`mcp:customerio/<tool>`; remove the entry to be asked again.
+`mcp:customerio/<tool>`; remove the entry to be asked again. The session
+where you chose it keeps its approval until it ends.
 
 In cron jobs and one-shot `hermes chat -q` turns nobody can answer, so unless
 YOLO mode or `approvals.mode: off` is on, Hermes declines every call to a tool
