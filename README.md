@@ -256,11 +256,12 @@ Reads, writes, and deletes go through separate tools (`cio_read_api`,
 complex work like automation wiring, segment conditions, and email design,
 scoped to your account's plan.
 
-Before any write or delete, Hermes is instructed to name the account and
-workspace it will change and wait for your yes, and the server is built to
-refuse a call whose names don't match. Writes can be previewed with a dry run
-first. Your Customer.io password never passes through Hermes. You sign in with
-OAuth and choose accounts, workspaces, and permission scopes when you connect.
+Before any write or delete, Customer.io's tools tell the agent to name the
+account, workspace and region it will change and wait for your yes, and the
+server is built to refuse a call whose names don't match. Writes can be
+previewed with a dry run first. Your Customer.io password never passes through
+Hermes. You sign in with OAuth and choose accounts, workspaces, and permission
+scopes when you connect.
 
 ## Disclosure (Hermes plugin catalog)
 
