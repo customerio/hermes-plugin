@@ -16,7 +16,7 @@ description: >
 
 Customer.io tools come from this plugin's `customerio` MCP server (`mcp.customer.io`). In Hermes they are named `mcp__customerio__<tool>`, so `cio_prime` is `mcp__customerio__cio_prime`. Connecting opens Customer.io in the browser, where the user signs in and picks accounts, workspaces and permissions. Don't add a second Customer.io MCP server, paste a personal MCP URL, or put API keys in this plugin.
 
-If no `mcp__customerio__` tools are available, or a call says the server needs sign-in, the user signs in first: `hermes mcp login customerio` in a terminal, or the Customerio row on Hermes Desktop's Connections page.
+If no `mcp__customerio__` tools are available, or a call says the server needs sign-in, the user signs in first: `hermes mcp login customerio` in a terminal, or the Customerio row on Hermes Desktop's Connections page. Then they run `/reload mcp` or start a new session.
 
 ## No Customer.io account yet?
 
