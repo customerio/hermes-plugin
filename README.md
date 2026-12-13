@@ -5,8 +5,8 @@ and delete access through OAuth.
 
 New to Customer.io? Create your account while you connect.
 
-Customer.io's plugin for **Hermes Agent**: the hosted **MCP connector** plus a
-**skill** for Journeys, Data Pipelines, Design Studio, and SDK setup.
+Official Customer.io plugin for **Hermes Agent**: the hosted **MCP connector**
+plus a **skill** for Journeys, Data Pipelines, Design Studio, and SDK setup.
 
 The bundled skill points Hermes to instructions the MCP server supplies
 (`cio_skills_read`), so they update with the product without a plugin release.
