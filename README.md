@@ -29,7 +29,7 @@ did deliveries drop this week?"
 
 ## Install
 
-From the Hermes plugin catalog (once listed):
+From the Hermes plugin catalog:
 
 ```
 hermes plugins install customerio
