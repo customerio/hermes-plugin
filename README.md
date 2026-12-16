@@ -71,30 +71,32 @@ account and workspace from the sign-in before, and drafts (`write`), settings
 
 Finish signing in in the browser within five minutes; Hermes stops waiting
 after that. If time runs out, start again: choose **Reconnect** again in
-Desktop, which shows an HTTP 401 "Authorization required" error until you do,
-or run `hermes mcp login customerio` again. Signing in to the plugin's server
-keeps the token in your Hermes profile and doesn't write the server into
-`config.yaml`.
+Desktop, or run `hermes mcp login customerio` again. When the wait runs out,
+Desktop shows an HTTP 401 "Authorization required" notice. In our Hermes
+v1.0.5 test the notice stayed on screen until it was closed, even after the
+next sign-in worked. Signing in to the plugin's server keeps the token in your
+Hermes profile and doesn't write the server into `config.yaml`.
 
 ### Sign in from Hermes Desktop
 
 1. Open **Connections**. The plugin's server is the **Customerio** row; choose
    **Manage**. The panel names it "Provided by plugin customerio". Before your
-   first sign-in, our test on Hermes v1.0.2 showed a green **CONNECTED** badge
-   next to the status **Error**. Sign in as below; **Error** can also mean
-   another connection problem.
+   first sign-in, our tests on Hermes v1.0.2 and v1.0.5 showed a green
+   **CONNECTED** badge next to the status **Error**. Sign in as below;
+   **Error** can also mean another connection problem.
 2. Open the panel's **⋯** menu (**More options**) and choose **Reconnect**. If
    the panel shows **Authenticate** instead, choose that.
 3. When the browser tab says "Authorization received", go back to Hermes. The
-   panel shows **On** and the server's tools.
+   panel shows **On** and a tool count. Choose **Review all** to see each
+   tool.
 
-In our Hermes v1.0.2 test, Desktop sometimes showed "MCP reload failed … did
-not connect: customerio" right after a sign-in that worked, or after a tool was
-turned off. **On** in the panel means the sign-in worked. A chat you have open
-may still have its old tools, and **Review all** shows the saved setting, not
-what an open chat has loaded. Before you rely on a tool being off in a chat,
-reopen the chat once it is idle. If Customer.io tools are missing in your next
-chat, choose **Reconnect** again.
+In our tests on Hermes v1.0.2 and v1.0.5, Desktop showed "MCP reload failed …
+did not connect: customerio" right after a sign-in that worked, and after a
+tool was turned off. **On** in the panel means the sign-in worked. A chat you
+have open may still have its old tools, and **Review all** shows the saved
+setting, not what an open chat has loaded. Before you rely on a tool being off
+in a chat, reopen the chat once it is idle. If Customer.io tools are missing
+in your next chat, choose **Reconnect** again.
 
 ### Sign in from the terminal
 
@@ -146,9 +148,10 @@ already open keeps the tool until MCP reloads.
   off **Cio delete api**. Desktop saves the change and reloads MCP. A chat that
   is busy keeps its tools until MCP reloads again or you reopen the chat. Right
   after a sign-in the list can show no Read, Write or Destructive labels. In
-  our v1.0.2 test they came back after Hermes was restarted and the page was
-  loaded again. Desktop lists `cio_write_api` under **Destructive**, next to
-  the delete tool, so to keep writes, turn off only **Cio delete api**.
+  our v1.0.5 test they came back when the page was loaded again; on v1.0.2 we
+  had also restarted Hermes first. Desktop lists `cio_write_api` under
+  **Destructive**, next to the delete tool, so to keep writes, turn off only
+  **Cio delete api**.
 - **Terminal, plugin's server:** run
   `hermes config set plugins.mcp_tools.customerio.exclude '[cio_delete_api]'`.
   Nothing reloads by itself for this setting: run `/reload mcp` in the session
@@ -160,7 +163,8 @@ already open keeps the tool until MCP reloads.
   `hermes config set mcp_servers.customerio.tools.exclude '[cio_delete_api]'`.
   An open Hermes CLI session notices changes under `mcp_servers` and reloads by
   itself unless `mcp.auto_reload_on_config_change` is false. Otherwise, run
-  `/reload mcp` (Hermes asks first) or restart Hermes.
+  `/reload mcp` (Hermes asks first by default; on v1.0.5, `/reload mcp now`
+  skips the question) or restart Hermes.
 - **Both terminal commands replace the whole list.** If you've already turned
   a tool off, name it again along with `cio_delete_api`.
 - **Check:** in the Hermes CLI, run `/tools` with no argument. It lists the
