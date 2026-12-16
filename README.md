@@ -35,16 +35,20 @@ From the Hermes plugin catalog:
 hermes plugins install customerio
 ```
 
-Or straight from this repository:
+To install the latest commit from this repository instead, outside the
+reviewed catalog pin:
 
 ```
 hermes plugins install customerio/hermes-plugin
 ```
 
-The plugin needs Hermes v1.0.0 or later. Plugins install turned off unless you
-enable them at the prompt: answer `y` to `Enable 'customerio' now? [y/N]`. To
+The plugin needs Hermes v1.0.0 or later. This plugin installs turned off unless
+you enable it at the prompt: answer `y` to `Enable 'customerio' now? [y/N]`. To
 turn it on later, run `hermes plugins enable customerio`. In Hermes Desktop the
 plugin is under **Hermes Market → Plugins**.
+
+To update a catalog install to the latest reviewed commit, run
+`hermes plugins update customerio`.
 
 ## Connect
 
@@ -84,13 +88,13 @@ keeps the token in your Hermes profile and doesn't write the server into
 3. When the browser tab says "Authorization received", go back to Hermes. The
    panel shows **On** and the server's tools.
 
-Right after you sign in, or turn a tool off, Desktop may show "MCP reload
-failed … did not connect: customerio", even when the sign-in worked. **On** in
-the panel means the sign-in worked. A chat you have open may still have its
-old tools, and **Review all** shows the saved setting, not what an open chat
-has loaded. Before you rely on a tool being off in a chat, reopen the chat
-once it is idle. If Customer.io tools are missing in your next chat, choose
-**Reconnect** again.
+In our Hermes v1.0.2 test, Desktop sometimes showed "MCP reload failed … did
+not connect: customerio" right after a sign-in that worked, or after a tool was
+turned off. **On** in the panel means the sign-in worked. A chat you have open
+may still have its old tools, and **Review all** shows the saved setting, not
+what an open chat has loaded. Before you rely on a tool being off in a chat,
+reopen the chat once it is idle. If Customer.io tools are missing in your next
+chat, choose **Reconnect** again.
 
 ### Sign in from the terminal
 
@@ -115,12 +119,14 @@ to grant on the consent page. The plugin's server always asks for all five.
 
 To ask for less, sign in through a `config.yaml` entry with the same name,
 `customerio`, and set `oauth.scope` before you sign in. The entry takes the
-place of the plugin's server, keeps the plugin's `trust: untrusted`, and the
-plugin still provides the skill:
+place of the plugin's server, and the plugin still provides the skill. The
+entry keeps the plugin's `trust: untrusted` only while the plugin is enabled,
+so set it in the entry too:
 
 ```
 hermes config set mcp_servers.customerio.url https://mcp.customer.io/mcp
 hermes config set mcp_servers.customerio.auth oauth
+hermes config set mcp_servers.customerio.trust untrusted
 hermes config set mcp_servers.customerio.oauth.scope "read write"
 hermes mcp login customerio
 ```
@@ -192,8 +198,9 @@ You may see two Customer.io rows on the Hermes Desktop **Connections** page:
 
 If your `config.yaml` already has a `customerio` entry under `mcp_servers`,
 that entry takes precedence over the plugin's server, and installing the plugin
-doesn't change it. The entry keeps the plugin's `trust: untrusted` unless it
-sets `trust` itself.
+doesn't change it. While the plugin is enabled, the entry keeps the plugin's
+`trust: untrusted` unless it sets `trust` itself. Without the plugin, an entry
+with no `trust` is fully trusted (`full`).
 
 ## Approvals
 
