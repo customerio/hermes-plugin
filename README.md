@@ -64,34 +64,34 @@ setting is probably off.
 
 At every sign-in, check the ticks on Customer.io's consent page before you
 allow access: the account, the workspaces and the permissions. The page can
-open with choices already made. In our tests it had an account ticked, or the
-account and workspace from the sign-in before, and drafts (`write`), settings
-(`configure`) or live sends (`write:live`) ticked; sensitive data
-(`read:sensitive`) was never ticked. `read` is required.
+open with choices already made. In our tests it sometimes had an account
+ticked, or the account and workspace from the sign-in before, and drafts
+(`write`), settings (`configure`) or live sends (`write:live`) ticked;
+sensitive data (`read:sensitive`) was never ticked. `read` is required.
 
 Finish signing in in the browser within five minutes; Hermes stops waiting
 after that. If time runs out, start again: choose **Reconnect** again in
-Desktop, or run `hermes mcp login customerio` again. When the wait runs out,
-Desktop shows an HTTP 401 "Authorization required" notice. In our Hermes
-v1.0.5 test the notice stayed on screen until it was closed, even after the
-next sign-in worked. Signing in to the plugin's server keeps the token in your
-Hermes profile and doesn't write the server into `config.yaml`.
+Desktop, or run `hermes mcp login customerio` again. In our tests on Hermes
+v1.0.2 and v1.0.5, Desktop showed an HTTP 401 "Authorization required" notice
+after a timeout. On v1.0.5 the notice stayed on screen after the next sign-in
+worked; you can close it. Signing in to the plugin's server keeps the token in
+your Hermes profile and doesn't write the server into `config.yaml`.
 
 ### Sign in from Hermes Desktop
 
 1. Open **Connections**. The plugin's server is the **Customerio** row; choose
    **Manage**. The panel names it "Provided by plugin customerio". Before your
    first sign-in, our tests on Hermes v1.0.2 and v1.0.5 showed a green
-   **CONNECTED** badge next to the status **Error**. Sign in as below;
-   **Error** can also mean another connection problem.
+   **CONNECTED** badge beside the name and the status **Error** below it.
+   Sign in as below; **Error** can also mean another connection problem.
 2. Open the panel's **⋯** menu (**More options**) and choose **Reconnect**. If
    the panel shows **Authenticate** instead, choose that.
-3. When the browser tab says "Authorization received", go back to Hermes. The
-   panel shows **On** and a tool count. Choose **Review all** to see each
-   tool.
+3. When the browser tab says "Authorization received", go back to Hermes and
+   wait for the panel to show **On** and a tool count. Choose **Review all**
+   to see each tool.
 
-In our tests on Hermes v1.0.2 and v1.0.5, Desktop showed "MCP reload failed …
-did not connect: customerio" right after a sign-in that worked, and after a
+In our tests on Hermes v1.0.2 and v1.0.5, Desktop showed "MCP reload failed"
+with `mcp_servers_unavailable` right after a sign-in that worked, and after a
 tool was turned off. **On** in the panel means the sign-in worked. A chat you
 have open may still have its old tools, and **Review all** shows the saved
 setting, not what an open chat has loaded. Before you rely on a tool being off
@@ -106,8 +106,8 @@ hermes mcp login customerio
 
 The first time, Hermes prints "Server 'customerio' has no auth configured —
 setting up OAuth for it." It opens a browser when it can; otherwise, open the
-link it prints. Then restart Hermes, or run `/reload mcp` in a session. Run
-the same command to sign in again later.
+link it prints. Then restart Hermes, or run `/reload mcp` in a session. To
+sign in again later, run `hermes mcp login customerio` again.
 
 `hermes mcp list`, `hermes mcp get` and `hermes mcp test` show only servers in
 `config.yaml`. With just the plugin installed, `hermes mcp list` says "No MCP
@@ -145,13 +145,14 @@ already open keeps the tool until MCP reloads.
 
 - **Hermes Desktop:** in **Connections**, choose **Manage** on the
   **Customerio** row, then **Review all** under **Tool permissions**, and turn
-  off **Cio delete api**. Desktop saves the change and reloads MCP. A chat that
-  is busy keeps its tools until MCP reloads again or you reopen the chat. Right
-  after a sign-in the list can show no Read, Write or Destructive labels. In
-  our v1.0.5 test they came back when the page was loaded again; on v1.0.2 we
-  had also restarted Hermes first. Desktop lists `cio_write_api` under
-  **Destructive**, next to the delete tool, so to keep writes, turn off only
-  **Cio delete api**.
+  off **Cio delete api**. Desktop saves the change and asks Hermes to reload
+  MCP. A chat that is busy keeps its tools until MCP reloads again or you
+  reopen the chat. Right after a sign-in the list can show no Read, Write or
+  Destructive labels. On v1.0.5 the labels appeared when we loaded the page
+  again; on v1.0.2 we restarted Hermes and loaded the page again. Desktop lists
+  `cio_write_api` under **Destructive**, next to the delete tool, so to keep
+  writes, turn off only **Cio delete api**. A group switch in the panel can
+  stay on when only some of its tools are on; **Review all** shows each tool.
 - **Terminal, plugin's server:** run
   `hermes config set plugins.mcp_tools.customerio.exclude '[cio_delete_api]'`.
   Nothing reloads by itself for this setting: run `/reload mcp` in the session
@@ -224,6 +225,12 @@ external state"; Customer.io marks these tools as read-only. Hermes saves
 **Add to permanent allowlist** in `config.yaml` under `command_allowlist` as
 `mcp:customerio/<tool>`; remove the entry to be asked again. The session
 where you chose it keeps its approval until it ends.
+
+In Hermes Desktop the prompt says "Approval needed" and offers **Reject**,
+**Always allow…** and **Run**. **Run** allows that one call, and the
+**Always allow…** menu has the session and permanent choices. The prompt calls
+the server "UNTRUSTED" because this plugin sets `trust: untrusted`, which is
+the setting that makes Hermes ask.
 
 In cron jobs and one-shot `hermes chat -q` turns nobody can answer, so unless
 YOLO mode or `approvals.mode: off` is on, Hermes declines every call to a tool
@@ -299,7 +306,10 @@ scopes when you connect.
   nothing outside Hermes, and has no telemetry of its own. The skill uses the
   Customer.io CLI (`cio`) only if you already work in it or ask for it, through
   Hermes's terminal tool and its approvals. If you ask, the agent can install
-  the CLI with `npm install -g @customerio/cli`.
+  the CLI with `npm install -g @customerio/cli`. If you sign up through the
+  CLI, the agent asks you for the emailed signup code in chat, so the code can
+  reach your model provider; signing up in the browser keeps it in the
+  browser.
 
 ## Ending access
 
